@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubtropiGrow — SEQ Garden Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (serif headings) & Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sageBg: '#F4F8F3',
+            botanical: '#4f774d',
+            botanicalDark: '#3c5c3a',
+            botanicalMid: '#6c9a5e',
+            botanicalLight: '#e9f2e7',
+            accentOrange: '#D97706',
+            charcoal: '#1F2937',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F8F3;
+      color: #1F2937;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-serif-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F8F3; }
+    ::-webkit-scrollbar-thumb { background: #C2D6C5; border-radius: 9999px; }
+    /* Modal backdrop transition */
+    .modal-enter {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Hide scrollbar on horizontal month pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sageBg text-charcoal">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-emerald-900/10 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('plants')">
+        <!-- Inline SVG Botanical Logo -->
+        <div class="w-9 h-9 rounded-xl bg-botanicalLight flex items-center justify-center text-botanical shadow-inner">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif-heading text-xl font-bold text-botanical leading-tight">SubtropiGrow</h1>
+          <p class="text-[11px] font-medium text-gray-500 -mt-0.5 tracking-wide">SEQ &amp; AU Garden Guide</p>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <div id="headerDateBadge" class="text-xs font-semibold text-botanical bg-botanicalLight px-2.5 py-1 rounded-full">
+          <!-- Populated dynamically with AEST local date -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-5 pb-16">
+
+    <!-- 1. Location & Live Season Header Card -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-900/10">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <div class="mt-0.5 text-botanical">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="locationTitle" class="font-semibold text-base sm:text-lg text-charcoal leading-snug">
+              Regents Park QLD 4118 — Subtropical (SEQ)
+            </h2>
+            <p id="locationSubtitle" class="text-xs text-gray-500 mt-0.5">
+              Southern Hemisphere • AEST • Metric (cm, m, L, mm)
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="openPostcodeModal()"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-botanical hover:text-botanicalDark bg-botanicalLight hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+          </svg>
+          Edit Postcode
+        </button>
+      </div>
+
+      <!-- Concise Status Badge -->
+      <div class="mt-3.5">
+        <div id="seasonStatusBadge" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/80">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Visual Jan-Dec Southern Hemisphere Timeline Bar -->
+      <div class="mt-4">
+        <div class="relative pt-2 pb-1">
+          <!-- 12-Month Segmented Rhythm Bar -->
+          <div id="seasonTimelineBar" class="flex w-full h-3.5 rounded-full overflow-hidden shadow-inner border border-black/5">
+            <!-- Segments injected by JS -->
+          </div>
+          <!-- Today Marker Dot -->
+          <div id="seasonTodayMarker" class="absolute top-0.5 -translate-x-1/2 flex flex-col items-center pointer-events-none" style="left: 95%;">
+            <div class="w-4 h-4 rounded-full bg-charcoal border-2 border-white shadow-md"></div>
+          </div>
+        </div>
+        <!-- Month Labels -->
+        <div class="grid grid-cols-12 text-[10px] sm:text-xs font-medium text-gray-500 mt-1 text-center">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+          <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+        </div>
+        <!-- Legend -->
+        <div id="seasonLegend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 text-xs text-gray-600">
+          <!-- Populated dynamically based on climate zone -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Navigation Tabs -->
+    <nav class="bg-white p-1.5 rounded-2xl shadow-sm border border-emerald-900/10 flex gap-1" aria-label="Main sections">
+      <button
+        type="button"
+        id="tab-plants"
+        onclick="switchTab('plants')"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-botanical text-white shadow-sm"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6"/>
+        </svg>
+        <span>Plants</span>
+      </button>
+      <button
+        type="button"
+        id="tab-tasks"
+        onclick="switchTab('tasks')"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-gray-600 hover:bg-sageBg"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>This Month's Tasks</span>
+      </button>
+      <button
+        type="button"
+        id="tab-water"
+        onclick="switchTab('water')"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-gray-600 hover:bg-sageBg"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636"/>
+        </svg>
+        <span>Watering Calc</span>
+      </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: PLANTS CATALOG                     -->
+    <!-- ========================================== -->
+    <section id="view-plants" class="space-y-4">
+      <!-- Filters & Search Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10 space-y-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search tomatoes, basil, capsicum..."
+            oninput="renderPlants()"
+            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-botanical focus:ring-2 focus:ring-botanical/20 outline-none text-sm bg-gray-50/50 transition"
+          />
+        </div>
+
+        <!-- Favourites Toggle + Count -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            id="favToggleBtn"
+            onclick="toggleShowFavourites()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition cursor-pointer border-gray-200 text-gray-700 hover:bg-gray-50"
+          >
+            <svg id="favToggleIcon" class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+            </svg>
+            <span>Show Favourites</span>
+          </button>
+          <span id="plantCountLabel" class="text-xs font-medium text-gray-500">Showing 25 plants</span>
+        </div>
+
+        <!-- Dropdown Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <div>
+            <label for="sortSelect" class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Sort by</label>
+            <select id="sortSelect" onchange="renderPlants()" class="w-full py-2 px-3 rounded-xl border border-gray-200 bg-white text-sm font-medium text-charcoal focus:border-botanical outline-none">
+              <option value="action">Action Needed Soonest</option>
+              <option value="popular">Popular</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="days">Days to Harvest</option>
+            </select>
+          </div>
+          <div>
+            <label for="typeSelect" class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Filter by type</label>
+            <select id="typeSelect" onchange="renderPlants()" class="w-full py-2 px-3 rounded-xl border border-gray-200 bg-white text-sm font-medium text-charcoal focus:border-botanical outline-none">
+              <option value="All">All Types</option>
+              <option value="Vegetable">Vegetable</option>
+              <option value="Fruit">Fruit</option>
+              <option value="Herb">Herb</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="seasonSelect" class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Filter by season</label>
+            <select id="seasonSelect" onchange="renderPlants()" class="w-full py-2 px-3 rounded-xl border border-gray-200 bg-white text-sm font-medium text-charcoal focus:border-botanical outline-none">
+              <option value="All">All Seasons</option>
+              <option value="Warm">Warm Season</option>
+              <option value="Cool">Cool Season</option>
+              <option value="Both">Year-Round / Both</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plant Cards Grid -->
+      <div id="plantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: THIS MONTH'S TASKS                 -->
+    <!-- ========================================== -->
+    <section id="view-tasks" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif-heading text-xl font-bold text-charcoal">Monthly Garden Tasks</h2>
+            <p id="tasksZoneNote" class="text-xs text-gray-500 mt-0.5">Tailored for Subtropical SEQ (Regents Park QLD 4118)</p>
+          </div>
+          <span id="tasksProgressBadge" class="text-xs font-semibold bg-botanicalLight text-botanical px-3 py-1 rounded-full">0 / 0 done</span>
+        </div>
+
+        <!-- Horizontal Month Selector Pills -->
+        <div id="monthSelectorPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Task Groups Container -->
+      <div id="tasksContainer" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: METRIC WATERING CALCULATOR         -->
+    <!-- ========================================== -->
+    <section id="view-water" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-emerald-900/10 space-y-5">
+        <div>
+          <h2 class="font-serif-heading text-2xl font-bold text-charcoal">Watering Calculator</h2>
+          <p class="text-sm text-gray-500 mt-1">Australian metric guide — Litres, millimetres, centimetres &amp; metres for your garden beds.</p>
+        </div>
+
+        <!-- Live Result Highlight Box -->
+        <div class="bg-botanicalLight border border-emerald-900/15 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-botanical uppercase tracking-wider mb-1">
+            <span>Recommended Schedule</span>
+            <span id="calcAreaDisplay">Bed Area: 3.6 m²</span>
+          </div>
+          <p id="calcHeadline" class="text-xl sm:text-2xl font-bold text-botanicalDark leading-snug">
+            90 Litres / week
+          </p>
+          <p id="calcSubtext" class="text-sm text-charcoal mt-1.5 leading-relaxed">
+            Water for <strong>~27 minutes</strong> per session, <strong>3 times per week</strong>.
+          </p>
+          <p id="calcDripMeta" class="hidden text-xs font-medium text-botanical mt-2 pt-2 border-t border-emerald-900/10"></p>
+        </div>
+
+        <!-- Calculator Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="waterMethod" class="block text-sm font-semibold text-charcoal mb-1.5">Watering Method</label>
+            <select id="waterMethod" onchange="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-sm font-medium focus:border-botanical outline-none">
+              <option value="drip" selected>Drip Line (Emitter tubing)</option>
+              <option value="micro">Micro-spray / Soaker Hose</option>
+              <option value="hand">Hand Watering (Hose / Can)</option>
+              <option value="wicking">Wicking Bed (Reservoir)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="waterClimate" class="block text-sm font-semibold text-charcoal mb-1.5">Weekly Target (mm of water)</label>
+            <select id="waterClimate" onchange="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-sm font-medium focus:border-botanical outline-none">
+              <option value="20">Cool / Mild Week (20 mm/wk)</option>
+              <option value="25" selected>Standard Subtropical (25 mm/wk)</option>
+              <option value="35">Hot / Dry Summer Week (35 mm/wk)</option>
+              <option value="40">Heatwave / Sandy Soil (40 mm/wk)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-charcoal mb-1.5">Bed Area (metres)</label>
+            <div class="flex items-center gap-2">
+              <input id="bedLength" type="number" step="0.1" min="0.2" value="2.4" oninput="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-sm focus:border-botanical outline-none" aria-label="Bed length in metres" />
+              <span class="text-sm font-semibold text-gray-400">m ×</span>
+              <input id="bedWidth" type="number" step="0.1" min="0.2" value="1.5" oninput="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-sm focus:border-botanical outline-none" aria-label="Bed width in metres" />
+              <span class="text-sm font-semibold text-gray-400">m</span>
+            </div>
+          </div>
+
+          <!-- Non-Drip Flow Rate Input -->
+          <div id="genericFlowWrapper" class="hidden">
+            <label for="flowRate" class="block text-sm font-semibold text-charcoal mb-1.5">
+              <span id="flowRateLabel">Total Flow Rate (Litres/hour)</span>
+            </label>
+            <input id="flowRate" type="number" step="1" min="1" value="180" oninput="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-sm focus:border-botanical outline-none" />
+            <p id="flowRateHint" class="text-[11px] text-gray-500 mt-1">Typical small bed setup: 120–240 L/hr</p>
+          </div>
+        </div>
+
+        <!-- Dedicated Drip Line Metric Inputs -->
+        <div id="dripConfigWrapper" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-gray-100">
+          <div>
+            <label for="dripLength" class="block text-sm font-semibold text-charcoal mb-1.5">Drip Line Length (m)</label>
+            <input id="dripLength" type="number" step="0.5" min="0.5" value="7.5" oninput="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-sm focus:border-botanical outline-none" />
+            <p class="text-[11px] text-gray-500 mt-1">Total metres of tubing in bed</p>
+          </div>
+          <div>
+            <label for="emitterFlow" class="block text-sm font-semibold text-charcoal mb-1.5">Emitter Flow Rate (L/hr)</label>
+            <input id="emitterFlow" type="number" step="0.5" min="0.5" value="2" oninput="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-sm focus:border-botanical outline-none" />
+            <p class="text-[11px] text-gray-500 mt-1">Common AU dripper: 2 or 4 L/hr</p>
+          </div>
+          <div>
+            <label for="emitterSpacing" class="block text-sm font-semibold text-charcoal mb-1.5">Emitter Spacing (cm)</label>
+            <input id="emitterSpacing" type="number" step="5" min="5" value="30" oninput="updateWaterCalc()" class="w-full py-2.5 px-3 rounded-xl border border-gray-200 text-sm focus:border-botanical outline-none" />
+            <p class="text-[11px] text-gray-500 mt-1">Metric spacing (e.g. 30 cm ≈ 12")</p>
+          </div>
+        </div>
+
+        <!-- Tip Box -->
+        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+          <strong>SEQ Watering Tip:</strong> Remember <strong>1 mm of rain/water over 1 m² = 1 Litre</strong>. Water early in the morning to reduce evaporation and prevent fungal leaf diseases in humid Brisbane summers. Mulch beds 7–10 cm deep with sugar cane mulch to cut watering needs by up to 40%.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: EDIT AUSTRALIAN POSTCODE            -->
+  <!-- ========================================== -->
+  <div id="postcodeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl border border-emerald-900/10 modal-enter">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-heading text-xl font-bold text-charcoal">Change Australian Postcode</h3>
+        <button type="button" onclick="closePostcodeModal()" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-600 cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-gray-500 mb-4">
+        Enter any 4-digit Australian postcode to map to its Southern Hemisphere climate zone and adjust your seasonal calendar.
+      </p>
+      <div class="space-y-3">
+        <input
+          id="postcodeInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="e.g. 4118"
+          class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 focus:border-botanical focus:ring-2 focus:ring-botanical/20 outline-none text-base font-semibold tracking-wider"
+        />
+        <p id="postcodeError" class="hidden text-xs text-red-600 font-medium"></p>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onclick="setPostcodePreset('4118')" class="text-xs px-2.5 py-1 rounded-lg bg-botanicalLight text-botanical font-medium hover:bg-emerald-100 cursor-pointer">4118 Regents Park (SEQ)</button>
+          <button type="button" onclick="setPostcodePreset('2000')" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 cursor-pointer">2000 Sydney (NSW)</button>
+          <button type="button" onclick="setPostcodePreset('3000')" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 cursor-pointer">3000 Melbourne (VIC)</button>
+          <button type="button" onclick="setPostcodePreset('5000')" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 cursor-pointer">5000 Adelaide (SA)</button>
+          <button type="button" onclick="setPostcodePreset('6000')" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 cursor-pointer">6000 Perth (WA)</button>
+          <button type="button" onclick="setPostcodePreset('7000')" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 cursor-pointer">7000 Hobart (TAS)</button>
+          <button type="button" onclick="setPostcodePreset('0800')" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 cursor-pointer">0800 Darwin (NT)</button>
+        </div>
+
+        <div class="flex gap-2 pt-3">
+          <button type="button" onclick="closePostcodeModal()" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer">Cancel</button>
+          <button type="button" onclick="savePostcode()" class="flex-1 py-2.5 rounded-xl bg-botanical text-white text-sm font-semibold hover:bg-botanicalDark cursor-pointer">Apply Zone</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: PLANT DETAIL VIEW                   -->
+  <!-- ========================================== -->
+  <div id="plantModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/45 backdrop-blur-xs" onclick="handlePlantModalBackdrop(event)">
+    <div class="bg-sageBg rounded-t-3xl sm:rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl border border-emerald-900/10 modal-enter">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-emerald-900/10 px-5 py-3.5 flex items-center justify-between">
+        <button type="button" onclick="closePlantModal()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-botanical cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+          Back
+        </button>
+        <button type="button" id="modalFavBtn" onclick="toggleModalFavourite()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-gray-200 hover:bg-gray-50 cursor-pointer">
+          <span id="modalFavText">Save</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="plantModalBody" class="p-5 space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-emerald-900/10 py-4 text-center text-xs text-gray-500">
+    SubtropiGrow — Tailored for Southern Hemisphere &amp; Australian metric gardening.
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION LOGIC & DATA                   -->
+  <!-- ========================================== -->
+  <script>
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const FULL_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    // Current local date (browser local time, AEST in Brisbane)
+    const NOW = new Date();
+    const CURRENT_MONTH = NOW.getMonth(); // 0 = Jan, 11 = Dec
+    const CURRENT_DAY = NOW.getDate();
+
+    // State persisted in localStorage
+    let state = {
+      postcode: localStorage.getItem('sg_postcode') || '4118',
+      favourites: JSON.parse(localStorage.getItem('sg_favs') || '[]'),
+      completedTasks: JSON.parse(localStorage.getItem('sg_tasks') || '{}'),
+      showFavsOnly: false,
+      selectedTaskMonth: CURRENT_MONTH,
+      activePlantId: null,
+    };
+
+    // Climate zone mapping for Australian postcodes
+    function getClimateZone(postcode) {
+      const num = parseInt(postcode, 10);
+      if (postcode === '4118') {
+        return {
+          code: 'SEQ',
+          name: 'Subtropical (SEQ)',
+          display: 'Regents Park QLD 4118 — Subtropical (SEQ)',
+          offset: 0,
+          statusByMonth: (m) => {
+            if (m === 11 || m === 0 || m === 1) return 'Year-Round Growing — Peak Summer Heat & Humidity (Mulch & Water)';
+            if (m >= 2 && m <= 4) return 'Prime Planting Season — Autumn Sweet Spot (Direct Sow & Transplant)';
+            if (m >= 5 && m <= 7) return 'Mild Winter Growing — Cool-Season Crops (Rare Light Frost in Outer Areas)';
+            return 'Warm-Season Surge — Spring Planting Window Open';
+          },
+          segments: [
+            { label: 'Summer / Wet & Hot (Dec–Feb)', color: '#F59E0B', span: 2 },
+            { label: 'Autumn / Prime Planting (Mar–May)', color: '#4f774d', span: 3 },
+            { label: 'Winter / Mild Cool-Season (Jun–Aug)', color: '#60A5FA', span: 3 },
+            { label: 'Spring / Warm Surge (Sep–Nov)', color: '#6c9a5e', span: 3 },
+            { label: 'Summer', color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Summer Wet & Hot (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn Prime Planting (Mar–May)' },
+            { color: '#60A5FA', text: 'Mild Winter / Rare Light Frost (Jun–Aug)' },
+            { color: '#6c9a5e', text: 'Spring Warm Surge (Sep–Nov)' },
+          ],
+        };
+      }
+      if (num >= 4000 && num <= 4999) {
+        return {
+          code: 'SEQ',
+          name: num >= 4700 ? 'Tropical / Wet-Dry (QLD)' : 'Subtropical (QLD)',
+          display: `QLD ${postcode} — ${num >= 4700 ? 'Tropical (North QLD)' : 'Subtropical (SEQ)'}`,
+          offset: 0,
+          statusByMonth: (m) => {
+            if (m === 11 || m === 0 || m === 1) return 'Year-Round Growing — Peak Summer Heat (Mulch & Water)';
+            if (m >= 2 && m <= 4) return 'Autumn — Prime Planting Window for Veg & Herbs';
+            if (m >= 5 && m <= 7) return 'Dry Mild Winter — Best Cool-Season Harvest Window';
+            return 'Spring — Warm-Season Planting Surge';
+          },
+          segments: [
+            { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 3 },
+            { color: '#60A5FA', span: 3 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Summer Heat (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn Prime (Mar–May)' },
+            { color: '#60A5FA', text: 'Mild Winter (Jun–Aug)' },
+            { color: '#6c9a5e', text: 'Spring Surge (Sep–Nov)' },
+          ],
+        };
+      }
+      if (num >= 800 && num <= 899) {
+        return {
+          code: 'NT',
+          name: 'Tropical Wet-Dry (NT)',
+          display: `NT ${postcode} — Tropical Wet-Dry`,
+          offset: 0,
+          statusByMonth: (m) => (m >= 4 && m <= 8) ? 'Dry Season — Prime Vegetable Growing Window' : 'Wet Season — Focus on Tropicals, Soil Prep & Cover Crops',
+          segments: [
+            { color: '#F59E0B', span: 3 }, { color: '#4f774d', span: 5 },
+            { color: '#6c9a5e', span: 2 }, { color: '#F59E0B', span: 2 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Wet Season (Nov–Mar)' },
+            { color: '#4f774d', text: 'Dry Season / Prime (Apr–Aug)' },
+            { color: '#6c9a5e', text: 'Build-up (Sep–Oct)' },
+          ],
+        };
+      }
+      if (num >= 2000 && num <= 2999) {
+        return {
+          code: 'NSW',
+          name: 'Temperate (NSW)',
+          display: `NSW ${postcode} — Temperate`,
+          offset: 1,
+          statusByMonth: (m) => (m === 11 || m <= 1) ? 'Warm Summer — Maintain Moisture & Harvest Fruiting Crops' : (m >= 5 && m <= 7) ? 'Cool Winter — Frost Watch & Brassicas' : 'Mild Transition — Great Planting Window',
+          segments: [
+            { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 3 },
+            { color: '#60A5FA', span: 3 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Summer (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn (Mar–May)' },
+            { color: '#60A5FA', text: 'Winter (Jun–Aug)' },
+            { color: '#6c9a5e', text: 'Spring (Sep–Nov)' },
+          ],
+        };
+      }
+      if (num >= 3000 && num <= 3999) {
+        return {
+          code: 'VIC',
+          name: 'Cool Temperate (VIC)',
+          display: `VIC ${postcode} — Cool Temperate`,
+          offset: 1,
+          statusByMonth: (m) => (m === 11 || m <= 1) ? 'Warm Summer — Peak Harvest & Regular Watering' : (m >= 5 && m <= 7) ? 'Cold Winter — Frost Protection & Overwintering' : 'Cool Temperate Transition — Start Seed Trays',
+          segments: [
+            { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 3 },
+            { color: '#60A5FA', span: 3 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Summer (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn (Mar–May)' },
+            { color: '#60A5FA', text: 'Winter / Frost (Jun–Aug)' },
+            { color: '#6c9a5e', text: 'Spring (Sep–Nov)' },
+          ],
+        };
+      }
+      if (num >= 5000 && num <= 5799) {
+        return {
+          code: 'SA',
+          name: 'Mediterranean (SA)',
+          display: `SA ${postcode} — Mediterranean`,
+          offset: 1,
+          statusByMonth: (m) => (m === 11 || m <= 1) ? 'Hot Dry Summer — Deep Watering & Shade Cloth' : (m >= 5 && m <= 7) ? 'Cool Wet Winter — Brassicas, Peas & Broad Beans' : 'Mild Season — Ideal Planting Window',
+          segments: [
+            { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 3 },
+            { color: '#60A5FA', span: 3 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Dry Summer (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn (Mar–May)' },
+            { color: '#60A5FA', text: 'Cool Winter (Jun–Aug)' },
+            { color: '#6c9a5e', text: 'Spring (Sep–Nov)' },
+          ],
+        };
+      }
+      if (num >= 6000 && num <= 6999) {
+        return {
+          code: 'WA',
+          name: 'Mediterranean / Dry (WA)',
+          display: `WA ${postcode} — Mediterranean`,
+          offset: 0,
+          statusByMonth: (m) => (m === 11 || m <= 1) ? 'Hot Dry Summer — Heavy Mulch & Drip Irrigation' : (m >= 5 && m <= 7) ? 'Cool Wet Winter — Great for Root Crops & Leafy Greens' : 'Ideal Mild Planting Season',
+          segments: [
+            { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 3 },
+            { color: '#60A5FA', span: 3 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Dry Summer (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn (Mar–May)' },
+            { color: '#60A5FA', text: 'Wet Winter (Jun–Aug)' },
+            { color: '#6c9a5e', text: 'Spring (Sep–Nov)' },
+          ],
+        };
+      }
+      if (num >= 7000 && num <= 7999) {
+        return {
+          code: 'TAS',
+          name: 'Cool Temperate (TAS)',
+          display: `TAS ${postcode} — Cool Temperate`,
+          offset: 2,
+          statusByMonth: (m) => (m === 11 || m <= 1) ? 'Prime Short Summer — Plant & Enjoy Long Daylight' : (m >= 4 && m <= 8) ? 'Cold Frosty Season — Garlic, Brassicas & Cold Frames' : 'Spring Warm-Up — Start Warm Seed Trays Indoors',
+          segments: [
+            { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 2 },
+            { color: '#60A5FA', span: 4 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+          ],
+          legend: [
+            { color: '#F59E0B', text: 'Summer (Dec–Feb)' },
+            { color: '#4f774d', text: 'Autumn (Mar–Apr)' },
+            { color: '#60A5FA', text: 'Cold Winter (May–Aug)' },
+            { color: '#6c9a5e', text: 'Spring (Sep–Nov)' },
+          ],
+        };
+      }
+      return {
+        code: 'AU',
+        name: 'Australian Climate Zone',
+        display: `AU ${postcode} — Temperate`,
+        offset: 0,
+        statusByMonth: () => 'Southern Hemisphere Growing Calendar',
+        segments: [
+          { color: '#F59E0B', span: 2 }, { color: '#4f774d', span: 3 },
+          { color: '#60A5FA', span: 3 }, { color: '#6c9a5e', span: 3 }, { color: '#F59E0B', span: 1 },
+        ],
+        legend: [
+          { color: '#F59E0B', text: 'Summer' }, { color: '#4f774d', text: 'Autumn' },
+          { color: '#60A5FA', text: 'Winter' }, { color: '#6c9a5e', text: 'Spring' },
+        ],
+      };
+    }
+
+    // Default care profile templates by crop category (ensures every single plant has complete Fertilizing/NPK, Harvest, & Additional Info)
+    const CARE_PROFILES = {
+      fruiting: {
+        fertilizing: {
+          initial: {
+            npk: [6, 3, 2],
+            bullets: [
+              'When planting seedlings, mix a balanced organic fertiliser (around <strong>6-3-2</strong> or composted pellet blend) directly into the soil at the base of the planting hole.',
+              'Want to go fully DIY? Blend aged compost, a scoop of bone meal or rock phosphate (phosphorus), and a little wood ash or kelp meal for potassium and trace minerals.',
+            ],
+          },
+          growth: {
+            npk: [2, 3, 1],
+            bullets: [
+              'About two weeks after transplanting, start feeding with a <strong>liquid organic fertiliser like a 2-3-1</strong> to support steady root and early green growth.',
+              'Stick with feeding every <strong>10 to 14 days</strong>, then shift toward potassium-rich seaweed/potash once heavy flowering begins.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Watch for blossom end rot caused by irregular watering and calcium uptake; keep soil moisture steady.',
+          pests: 'Use neem oil or insecticidal soap for aphids and whiteflies; bag fruit or use netting against Queensland Fruit Fly.',
+          mulching: 'Apply 7–10 cm of sugar cane mulch to retain moisture, suppress weeds, and keep soil cool in SEQ summers.',
+          support: 'Use sturdy cages, stakes, or a string trellis installed early to avoid damaging roots later.',
+          pruning: 'Remove lower leaves touching the soil to improve airflow and reduce fungal disease risk in humidity.',
+          extendedHarvest: 'Pick semi-ripe fruit and allow it to finish ripening indoors away from fruit flies and birds.',
+        },
+      },
+      leafy: {
+        fertilizing: {
+          initial: {
+            npk: [5, 2, 2],
+            bullets: [
+              'Mix aged compost and an organic nitrogen-rich base (around <strong>5-2-2</strong>) into the top 15 cm of soil before sowing or transplanting.',
+              'DIY blend: Combine finished compost with a handful of blood & bone or dynamic lifter for steady leaf production.',
+            ],
+          },
+          growth: {
+            npk: [4, 1, 2],
+            bullets: [
+              'Feed every <strong>10 to 14 days</strong> with a <strong>liquid organic nitrogen boost (4-1-2)</strong> such as fish emulsion or worm tea.',
+              'Consistent nitrogen keeps leaves tender, sweet, and slow to bolt.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Bolting (going to seed prematurely) in warm Brisbane days; grow under 30–50% shade cloth during warm spells.',
+          pests: 'Watch for slugs, snails, aphids, and cabbage white butterfly; use insect netting or organic Bt (Dipel).',
+          mulching: 'Apply a light 3–5 cm layer of fine sugar cane mulch to keep shallow roots cool and damp.',
+          support: 'N/A — low-growing crop that does not require staking or trellising.',
+          pruning: 'Pinch off any yellowing outer leaves or emerging flower stalks promptly.',
+          extendedHarvest: 'Use the "cut and come again" method—harvest outer leaves first while letting the centre keep growing.',
+        },
+      },
+      root: {
+        fertilizing: {
+          initial: {
+            npk: [2, 4, 4],
+            bullets: [
+              'Keep nitrogen low at planting (around <strong>2-4-4</strong>) so energy goes into swollen roots rather than excessive leafy tops.',
+              'DIY blend: Use sieved compost (no fresh manure, which causes forked roots), rock phosphate, and kelp meal.',
+            ],
+          },
+          growth: {
+            npk: [1, 3, 4],
+            bullets: [
+              'Water lightly with a <strong>seaweed & potash liquid feed (1-3-4)</strong> once seedlings are established (about 3 weeks in).',
+              'Repeat every <strong>2 to 3 weeks</strong> for crisp, sweet roots.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Forked or stunted roots from compacted soil, rocks, or fresh high-nitrogen manure.',
+          pests: 'Watch for aphids on new tops and nematodes in sandy beds; rotate crops each season.',
+          mulching: 'Keep a very thin mulch layer once seedlings are 5 cm tall to retain even moisture without smothering.',
+          support: 'N/A — root crop; earth up shoulders gently if tops push above the soil.',
+          pruning: 'No pruning needed; thin crowded seedlings early so roots have room to size up.',
+          extendedHarvest: 'Succession sow small batches every 2–3 weeks and pull only what you need for the kitchen.',
+        },
+      },
+      herb: {
+        fertilizing: {
+          initial: {
+            npk: [3, 2, 2],
+            bullets: [
+              'Blend a light organic fertiliser (around <strong>3-2-2</strong>) with well-draining compost. Over-fertilising reduces essential oil flavour.',
+              'DIY blend: Compost mixed with a pinch of worm castings and coarse sand/perlite for Mediterranean herbs.',
+            ],
+          },
+          growth: {
+            npk: [2, 1, 2],
+            bullets: [
+              'Feed lightly once every <strong>3 to 4 weeks</strong> with a dilute liquid seaweed or organic herb tonic (<strong>2-1-2</strong>).',
+              'Pause feeding during cool winter dormancy for perennial herbs.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Root rot in heavy soggy soils or rapid bolting during humid summer heat.',
+          pests: 'Check undersides of leaves for aphids, whiteflies, and spider mites; treat with gentle insecticidal soap.',
+          mulching: 'Use 3–5 cm of sugar cane mulch for moisture-loving herbs, or fine gravel mulch around rosemary.',
+          support: 'N/A for compact herbs; soft ties may help tall basil bushes in windy spots.',
+          pruning: 'Regularly pinch out stem tips and flower spikes just above a leaf node to encourage bushy growth.',
+          extendedHarvest: 'Harvest frequently in the morning after dew dries to keep plants producing tender new shoots.',
+        },
+      },
+      legume: {
+        fertilizing: {
+          initial: {
+            npk: [1, 3, 2],
+            bullets: [
+              'Legumes fix their own nitrogen—use a low-nitrogen starter (around <strong>1-3-2</strong>) rich in phosphorus for strong root nodulation.',
+              'DIY blend: Light compost mixed with rock phosphate or bone meal and a dash of kelp meal.',
+            ],
+          },
+          growth: {
+            npk: [1, 2, 3],
+            bullets: [
+              'Once flowers appear, feed every <strong>2 to 3 weeks</strong> with a low-nitrogen liquid bloom/potash tonic (<strong>1-2-3</strong>).',
+              'Avoid high-nitrogen feeds or plants will grow all leaves and few pods.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Poor pod set if over-fertilised with nitrogen or if soil dries out during flowering.',
+          pests: 'Watch for bean fly, aphids, and green vegetable bugs; neem oil or hand-picking keeps numbers low.',
+          mulching: 'Apply 5–7 cm of sugar cane mulch around the base once seedlings reach 10 cm tall.',
+          support: 'Install a 1.5–2 m trellis, teepee, or wire fence for climbing beans and snow peas; bush beans need no support.',
+          pruning: 'No pruning needed; pinch the growing tip only when climbers reach the top of your trellis.',
+          extendedHarvest: 'Pick pods every 2–3 days while crisp and young—leaving mature pods signals the plant to stop flowering.',
+        },
+      },
+      fruit: {
+        fertilizing: {
+          initial: {
+            npk: [5, 3, 4],
+            bullets: [
+              'Prepare planting holes with rich organic compost and a fruiting base blend (around <strong>5-3-4</strong>).',
+              'DIY blend: Aged compost, bone meal, and kelp meal/wood ash to support both deep roots and future flowers.',
+            ],
+          },
+          growth: {
+            npk: [3, 2, 5],
+            bullets: [
+              'Feed every <strong>14 days</strong> during active flowering and fruiting with a <strong>potassium-rich organic feed (3-2-5)</strong>.',
+              'Consistent potassium boosts sugar content, colour, and overall fruit quality.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Fungal leaf spot or mildew during humid summer storms; ensure full sun and morning watering.',
+          pests: 'Protect developing fruit from Queensland Fruit Fly and birds using fine exclusion netting.',
+          mulching: 'Apply 7–10 cm of straw/sugar cane mulch, keeping it pulled back 5–10 cm from crowns and main stems.',
+          support: 'Heavy-duty trellis or wire fence for passionfruit/watermelon; none needed for low strawberries.',
+          pruning: 'Trim dead leaves and runners (strawberries) or lightly prune spent fruiting laterals (passionfruit).',
+          extendedHarvest: 'Pick regularly as fruit colours up to encourage continuous flushes of new blooms.',
+        },
+      },
+    };
+
+    // Rich SEQ / Australian Plant Database (25 popular crops)
+    const PLANTS = [
+      {
+        id: 'tomatoes',
+        name: 'Tomatoes',
+        botanical: 'Solanum lycopersicum',
+        type: 'Fruit',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 1,
+        daysToHarvest: 70,
+        harvestRange: '50–85 days',
+        harvestTips: [
+          'Pick when fully coloured; avoid refrigerating for best flavour and texture.',
+          'Harvest in the afternoon after withholding water slightly for optimal sweetness.',
+        ],
+        varietyBreakdown: [
+          'Cherry & Early Varieties: 50–65 days',
+          'Medium-Sized Varieties: 65–75 days',
+          'Large & Heirloom Varieties: 75–85+ days',
+        ],
+        seedMonths: [6, 7, 1],
+        plantMonths: [7, 8, 2],
+        harvestMonths: [10, 11, 0, 4, 5],
+        whenToPlant: 'Main SEQ window: Aug–Sep (late winter/spring). Second heat-tolerant planting in Feb–Mar to beat peak humidity.',
+        plantingInfo: [
+          'Start seed trays in July–August in a warm, bright spot before transplanting.',
+          'Space plants 50–70 cm apart with sturdy stakes or a trellis at planting time.',
+          'Bury the stem up to the first true leaves to encourage deep, drought-resilient roots.',
+          'Full sun required (6–8 hours daily); avoid peak Jan humidity if prone to fungal blight.',
+        ],
+        companions: [
+          { name: 'Basil', note: 'Repels aphids/thrips & boosts flavour.' },
+          { name: 'Marigold', note: 'Deters root-knot nematodes.' },
+          { name: 'Carrots', note: 'Loosens soil beneath tomato roots.' },
+        ],
+        avoid: 'Potatoes, fennel, and sweet corn (shared pests & fungal blight).',
+        growingInfo: [
+          'Feed fortnightly with liquid organic fertiliser rich in potassium once flowering.',
+          'Water deeply at the base—keep foliage dry in humid Brisbane evenings.',
+          'SEQ Pest Watch: Bag fruit early or use exclusion netting against Queensland Fruit Fly.',
+        ],
+        container: '35–40 Litres (approx. 40 cm wide × 35 cm deep)',
+        fertilizing: {
+          initial: {
+            npk: [6, 3, 2],
+            bullets: [
+              'When planting tomato starts, mix an organic fertiliser around <strong>6-3-2</strong> directly into the soil at the base of the planting hole. This supports balanced root development and gets them off to a healthy, stable start.',
+              'Want to go fully DIY? Blend aged compost, a scoop of bone meal (phosphorus), and a little wood ash or kelp meal for potassium.',
+            ],
+          },
+          growth: {
+            npk: [2, 3, 1],
+            bullets: [
+              'About two weeks after transplanting, start feeding your tomato plants with a <strong>liquid organic fertiliser like a 2-3-1</strong> to help with leafy green growth.',
+              'Stick with this early feeding every <strong>10 to 14 days</strong>, especially if your plants look a little pale or slow to grow.',
+            ],
+          },
+        },
+        additional: {
+          issues: 'Watch for blossom end rot, caused by calcium deficiency and inconsistent watering; ensure consistent moisture and add calcium amendments if needed.',
+          pests: 'Use neem oil or insecticidal soap to manage aphids and whiteflies. Bag developing fruit or use exclusion netting against Queensland Fruit Fly.',
+          mulching: 'Apply 7–10 cm of sugar cane mulch around plants to retain moisture, suppress weeds, and regulate soil temperature in SEQ summers.',
+          support: 'Consider using sturdy cages, hardwood stakes, or a string trellis installed early for support.',
+          pruning: 'Remove lower leaves touching the soil and pinch side growth (laterals) in leaf axils to improve airflow and reduce disease risk.',
+          extendedHarvest: 'Pick semi-ripe tomatoes and allow them to ripen indoors on the bench, keeping them safe from pests and heat cracking.',
+        },
+      },
+      {
+        id: 'capsicum',
+        name: 'Capsicum',
+        botanical: 'Capsicum annuum',
+        type: 'Vegetable',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 2,
+        daysToHarvest: 80,
+        harvestRange: '60–90 days',
+        harvestTips: [
+          'Harvest green for a crisp savoury taste, or leave on the bush until fully red, yellow, or orange for maximum sweetness.',
+          'Use clean snips rather than pulling so brittle branches do not snap.',
+        ],
+        varietyBreakdown: [
+          'Green / Early Bell: 60–70 days',
+          'Fully Coloured (Red / Yellow / Orange): 80–90+ days',
+        ],
+        seedMonths: [6, 7, 0],
+        plantMonths: [8, 9, 1, 2],
+        harvestMonths: [11, 0, 1, 2, 4, 5],
+        whenToPlant: 'Transplant Aug–Oct for summer harvest, or Jan–Feb for a milder autumn crop with less fruit fly pressure.',
+        plantingInfo: [
+          'Direct warmth helps seeds germinate (24–28 °C); keep trays evenly moist.',
+          'Space 45–50 cm apart in well-draining soil enriched with aged compost.',
+          'Mulch 7 cm deep with sugar cane mulch to keep shallow roots cool.',
+        ],
+        companions: [
+          { name: 'Basil', note: 'Classic companion that deters sap-suckers.' },
+          { name: 'Onions', note: 'Deters aphids and maximises bed space.' },
+        ],
+        avoid: 'Fennel and kohlrabi.',
+        growingInfo: [
+          'Stake heavy-fruiting plants so branches do not snap in summer storms.',
+          'SEQ Pest Watch: Queensland Fruit Fly—use traps or mesh exclusion bags.',
+        ],
+        container: '20–25 Litres (approx. 35 cm wide × 30 cm deep)',
+      },
+      {
+        id: 'cucumber',
+        name: 'Cucumber',
+        botanical: 'Cucumis sativus',
+        type: 'Vegetable',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 3,
+        daysToHarvest: 55,
+        harvestRange: '50–70 days',
+        harvestTips: [
+          'Pick while skin is glossy, firm, and vibrant before seeds enlarge and turn bitter.',
+          'Harvest in the morning when fruits are crispest and coolest.',
+        ],
+        varietyBreakdown: [
+          'Lebanese & Bush Varieties: 50–55 days',
+          'Continental / Telegraph Trellis: 60–70 days',
+        ],
+        seedMonths: [7, 8],
+        plantMonths: [8, 9, 10, 1, 2],
+        harvestMonths: [10, 11, 0, 1, 3, 4],
+        whenToPlant: 'Direct sow or transplant Sep–Nov and again in Feb–Mar in South East Queensland.',
+        plantingInfo: [
+          'Sow 1.5–2 cm deep, spacing plants 40 cm apart along a trellis.',
+          'Trellising saves space and improves airflow to prevent powdery mildew.',
+          'Keep soil consistently moist—dry stress causes bitter fruit.',
+        ],
+        companions: [
+          { name: 'Beans', note: 'Fixes nitrogen into the soil.' },
+          { name: 'Nasturtium', note: 'Trap crop for aphids.' },
+        ],
+        avoid: 'Potatoes and strong aromatic herbs like sage.',
+        growingInfo: [
+          'Pick fruit frequently while crisp and glossy to keep vines producing.',
+          'Watch for downy and powdery mildew during humid spells.',
+        ],
+        container: '25–30 Litres with a sturdy trellis (40 cm deep)',
+      },
+      {
+        id: 'zucchini',
+        name: 'Zucchini',
+        botanical: 'Cucurbita pepo',
+        type: 'Vegetable',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 4,
+        daysToHarvest: 50,
+        harvestRange: '45–60 days',
+        harvestTips: [
+          'Harvest when 15–20 cm long with tender, shiny skin for the sweetest flavour.',
+          'Twist or snip the stem leaving 2 cm attached to extend fridge life.',
+        ],
+        varietyBreakdown: [
+          'Bush Green / Black Beauty: 45–55 days',
+          'Round / Tromboncino Types: 55–65+ days',
+        ],
+        seedMonths: [7, 1],
+        plantMonths: [8, 9, 10, 2, 3],
+        harvestMonths: [10, 11, 0, 3, 4, 5],
+        whenToPlant: 'Best planted Sep–Nov and again in Mar–Apr when humidity drops slightly.',
+        plantingInfo: [
+          'Sow 2 cm deep, leaving 80–100 cm between plants for good airflow.',
+          'Water at soil level only to avoid wet leaves and powdery mildew.',
+          'Add generous compost before planting; zucchini are heavy feeders.',
+        ],
+        companions: [
+          { name: 'Sweet Corn', note: 'Shades soil and attracts pollinators.' },
+          { name: 'Marigold', note: 'Brings bees in for better pollination.' },
+        ],
+        avoid: 'Potatoes.',
+        growingInfo: [
+          'Harvest when 15–20 cm long for the most tender flavour.',
+          'Hand-pollinate female flowers in the morning if fruit shrivels at the tip.',
+        ],
+        container: '35–45 Litres (45 cm wide × 35 cm deep)',
+      },
+      {
+        id: 'beans',
+        name: 'Beans (Bush & Snake)',
+        botanical: 'Phaseolus vulgaris / Vigna unguiculata',
+        type: 'Vegetable',
+        category: 'legume',
+        season: 'Warm',
+        popular: 5,
+        daysToHarvest: 55,
+        harvestRange: '50–70 days',
+        harvestTips: [
+          'Pick pods when crisp and able to snap cleanly before internal seeds bulge.',
+          'Harvest every 2–3 days in peak summer to keep plants setting new flowers.',
+        ],
+        varietyBreakdown: [
+          'Bush / Dwarf French Beans: 50–55 days',
+          'Climbing & Snake Beans: 60–70 days',
+        ],
+        seedMonths: [],
+        plantMonths: [8, 9, 10, 11, 0, 1, 2],
+        harvestMonths: [10, 11, 0, 1, 2, 3, 4],
+        whenToPlant: 'Direct sow Sep–Mar. Snake beans thrive right through peak SEQ summer heat & humidity!',
+        plantingInfo: [
+          'Direct sow 2–3 cm deep—beans dislike root disturbance from transplanting.',
+          'Space bush beans 10–15 cm apart; give climbing/snake beans a 1.8–2 m trellis.',
+          'Do not over-fertilise with nitrogen; beans make their own.',
+        ],
+        companions: [
+          { name: 'Sweet Corn', note: 'Acts as a living trellis for climbers.' },
+          { name: 'Cucumber', note: 'Great soil nutrient partner.' },
+        ],
+        avoid: 'Onions, garlic, and chives.',
+        growingInfo: [
+          'Pick pods every 2–3 days to keep plants flowering heavily.',
+          'Watch for bean fly and green vegetable bugs in late summer.',
+        ],
+        container: '15–20 Litres (at least 25 cm deep)',
+      },
+      {
+        id: 'sweet-corn',
+        name: 'Sweet Corn',
+        botanical: 'Zea mays',
+        type: 'Vegetable',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 9,
+        daysToHarvest: 80,
+        harvestRange: '70–95 days',
+        harvestTips: [
+          'Ready when tassels turn dry and dark brown and a punctured kernel squirts milky juice.',
+          'Cook immediately after picking—sugars turn to starch quickly once harvested.',
+        ],
+        seedMonths: [],
+        plantMonths: [8, 9, 10, 0, 1],
+        harvestMonths: [11, 0, 1, 3, 4],
+        whenToPlant: 'Direct sow in blocks Sep–Nov and Jan–Feb in SEQ.',
+        plantingInfo: [
+          'Always plant in a grid block (at least 4 × 4 plants), not a single row, for wind pollination.',
+          'Space 25–30 cm apart, 2.5 cm deep, in rich soil with full sun.',
+        ],
+        companions: [
+          { name: 'Pumpkin', note: 'Living mulch shades out weeds.' },
+          { name: 'Beans', note: 'Classic Three Sisters companion.' },
+        ],
+        avoid: 'Tomatoes (shared corn earworm / heliothis moth).',
+        growingInfo: [
+          'Water regularly once tassels appear—dry soil causes missing kernels.',
+          'Harvest when silks turn brown and kernels squirt milky juice.',
+        ],
+        container: 'Not ideal for small pots; minimum 50 L deep trough if trialling.',
+      },
+      {
+        id: 'eggplant',
+        name: 'Eggplant',
+        botanical: 'Solanum melongena',
+        type: 'Vegetable',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 10,
+        daysToHarvest: 85,
+        harvestRange: '70–95 days',
+        harvestTips: [
+          'Harvest while skin is glossy and springs back slightly when pressed.',
+          'Dull skin means overripe fruit with bitter seeds.',
+        ],
+        seedMonths: [6, 7],
+        plantMonths: [8, 9, 10, 11, 0, 1],
+        harvestMonths: [11, 0, 1, 2, 3, 4],
+        whenToPlant: 'Loves SEQ heat! Start seeds Jul–Aug and transplant Sep–Feb.',
+        plantingInfo: [
+          'Space 60 cm apart in full sun with rich, free-draining soil.',
+          'Mulch well to maintain consistent moisture during hot afternoons.',
+        ],
+        companions: [
+          { name: 'Basil', note: 'Attracts beneficial insects.' },
+          { name: 'Beans', note: 'Boosts soil fertility.' },
+        ],
+        avoid: 'Potatoes and fennel.',
+        growingInfo: [
+          'Harvest while skin is shiny and glossy—dull skin means overripe & bitter.',
+          'Stake plants laden with large fruit.',
+        ],
+        container: '30–35 Litres (40 cm wide × 35 cm deep)',
+      },
+      {
+        id: 'pumpkin',
+        name: 'Pumpkin',
+        botanical: 'Cucurbita maxima',
+        type: 'Vegetable',
+        category: 'fruiting',
+        season: 'Warm',
+        popular: 11,
+        daysToHarvest: 110,
+        harvestRange: '95–130 days',
+        harvestTips: [
+          'Ready when the vine dies back, the stem turns dry and corky, and skin resists a fingernail press.',
+          'Cure in a warm, dry, airy spot for 10–14 days for long-term storage.',
+        ],
+        seedMonths: [],
+        plantMonths: [8, 9, 10, 11, 0, 1],
+        harvestMonths: [0, 1, 2, 3, 4, 5],
+        whenToPlant: 'Direct sow Sep–Feb in warm soil. Butternut and Jap (Kent) thrive in SEQ.',
+        plantingInfo: [
+          'Sow 3 cm deep in mounds enriched with compost and manure.',
+          'Allow 1.5–2 m of sprawling space (or train over a sturdy A-frame).',
+        ],
+        companions: [
+          { name: 'Sweet Corn', note: 'Classic Three Sisters partner.' },
+          { name: 'Marigold', note: 'Attracts pollinators.' },
+        ],
+        avoid: 'Potatoes.',
+        growingInfo: [
+          'Ready to harvest when the stem dries and turns woody/corky.',
+          'Cure in a sunny dry spot for 1–2 weeks for long storage.',
+        ],
+        container: '50+ Litres (best in garden beds or large compost mounds)',
+      },
+      {
+        id: 'sweet-potato',
+        name: 'Sweet Potato',
+        botanical: 'Ipomoea batatas',
+        type: 'Vegetable',
+        category: 'root',
+        season: 'Warm',
+        popular: 12,
+        daysToHarvest: 120,
+        harvestRange: '110–150 days',
+        harvestTips: [
+          'Dig carefully with a garden fork once vine tips begin yellowing in autumn.',
+          'Cure tubers in a warm shaded spot for 7 days to sweeten and toughen skins.',
+        ],
+        seedMonths: [],
+        plantMonths: [8, 9, 10, 11, 0, 1, 2],
+        harvestMonths: [1, 2, 3, 4, 5, 6],
+        whenToPlant: 'Plant slips Sep–Mar. One of the easiest, most forgiving crops for Regents Park summers!',
+        plantingInfo: [
+          'Plant rooted slips 30–40 cm apart in loose, sandy/loamy mounded soil.',
+          'Avoid high-nitrogen fertiliser or you will get lots of leaves and tiny tubers.',
+        ],
+        companions: [
+          { name: 'Beans', note: 'Complementary root depths.' },
+        ],
+        avoid: 'Squash/pumpkin if space is tight (both sprawl vigorously).',
+        growingInfo: [
+          'Leaves are edible too—pick young tips for stir-fries in summer.',
+          'Lift tubers carefully with a fork when vines start yellowing in autumn.',
+        ],
+        container: '45–60 Litre deep grow bag (at least 40 cm deep)',
+      },
+      {
+        id: 'watermelon',
+        name: 'Watermelon',
+        botanical: 'Citrullus lanatus',
+        type: 'Fruit',
+        category: 'fruit',
+        season: 'Warm',
+        popular: 13,
+        daysToHarvest: 90,
+        harvestRange: '80–100 days',
+        harvestTips: [
+          'Ripe when the tendril nearest the fruit turns completely dry and brown and the underside spot turns creamy yellow.',
+          'Reduce watering slightly in the final 2 weeks before harvest for concentrated sweetness.',
+        ],
+        seedMonths: [7, 8],
+        plantMonths: [8, 9, 10, 11, 0],
+        harvestMonths: [11, 0, 1, 2, 3],
+        whenToPlant: 'Sow Sep–Jan for juicy summer harvests in full Queensland sun.',
+        plantingInfo: [
+          'Sow 2.5 cm deep in rich, sandy-loam mounds spaced 1–1.5 m apart.',
+          'Full sun all day is essential for high sugar content.',
+        ],
+        companions: [
+          { name: 'Nasturtium', note: 'Attracts pollinators & deters beetles.' },
+        ],
+        avoid: 'Potatoes.',
+        growingInfo: [
+          'Reduce watering slightly in the final 2 weeks before harvest to concentrate sweetness.',
+          'Ripe when the tendril nearest the fruit turns completely dry and brown.',
+        ],
+        container: '50+ Litres (compact "Sugar Baby" varieties only)',
+      },
+      {
+        id: 'lettuce',
+        name: 'Lettuce',
+        botanical: 'Lactuca sativa',
+        type: 'Vegetable',
+        category: 'leafy',
+        season: 'Cool',
+        popular: 6,
+        daysToHarvest: 45,
+        harvestRange: '35–65 days',
+        harvestTips: [
+          'Harvest in the early morning when leaves are crisp and full of moisture.',
+          'Pick outer leaves first for continuous supply or cut whole heads at soil level.',
+        ],
+        varietyBreakdown: [
+          'Loose-Leaf / Oakleaf: 35–45 days',
+          'Cos / Romaine: 55–65 days',
+        ],
+        seedMonths: [2, 3, 4, 5, 6, 7, 8],
+        plantMonths: [2, 3, 4, 5, 6, 7, 8],
+        harvestMonths: [3, 4, 5, 6, 7, 8, 9],
+        whenToPlant: 'Prime SEQ window: Mar–Sep. In summer heat, grow loose-leaf types under 30–50% shade cloth.',
+        plantingInfo: [
+          'Sow thinly 0.5 cm deep; lettuce seeds need cool soil to germinate well.',
+          'Space 20–25 cm apart and keep consistently damp.',
+        ],
+        companions: [
+          { name: 'Carrots', note: 'Great companion with shallow vs deep roots.' },
+          { name: 'Strawberries', note: 'Low-growing living mulch.' },
+        ],
+        avoid: 'Parsley and celery (when overcrowded).',
+        growingInfo: [
+          'Harvest outer leaves first ("cut and come again") for months of salads.',
+          'Bolts quickly if exposed to hot afternoon sun.',
+        ],
+        container: '10–15 Litres (wide trough, 18–20 cm deep)',
+      },
+      {
+        id: 'carrots',
+        name: 'Carrots',
+        botanical: 'Daucus carota',
+        type: 'Vegetable',
+        category: 'root',
+        season: 'Cool',
+        popular: 7,
+        daysToHarvest: 75,
+        harvestRange: '60–85 days',
+        harvestTips: [
+          'Loosen soil with a fork before pulling so tops do not snap off.',
+          'Cooler autumn/winter weather converts starches into extra-sweet sugars.',
+        ],
+        seedMonths: [],
+        plantMonths: [2, 3, 4, 5, 6, 7, 8],
+        harvestMonths: [4, 5, 6, 7, 8, 9, 10],
+        whenToPlant: 'Direct sow Mar–Sep in South East Queensland.',
+        plantingInfo: [
+          'Direct sow only 0.5 cm deep into loose, rock-free soil (no fresh manure—causes forking).',
+          'Keep the soil surface moist every day until seedlings emerge (10–18 days).',
+          'Thin seedlings to 4–5 cm apart.',
+        ],
+        companions: [
+          { name: 'Onions', note: 'Strong scent deters carrot fly.' },
+          { name: 'Tomatoes', note: 'Great bed-edge companion.' },
+        ],
+        avoid: 'Dill and parsnips.',
+        growingInfo: [
+          'Earth up shoulders slightly if roots push above soil to prevent green tops.',
+        ],
+        container: '20+ Litres (must be at least 30 cm deep)',
+      },
+      {
+        id: 'beetroot',
+        name: 'Beetroot',
+        botanical: 'Beta vulgaris',
+        type: 'Vegetable',
+        category: 'root',
+        season: 'Cool',
+        popular: 14,
+        daysToHarvest: 60,
+        harvestRange: '50–70 days',
+        harvestTips: [
+          'Best harvested at golf-ball to tennis-ball size (5–8 cm wide) for tender texture.',
+          'Twist off leaves leaving 3 cm of stem so roots do not bleed during cooking.',
+        ],
+        seedMonths: [],
+        plantMonths: [2, 3, 4, 5, 6, 7, 8],
+        harvestMonths: [4, 5, 6, 7, 8, 9, 10],
+        whenToPlant: 'Direct sow Mar–Sep in SEQ for sweet, tender roots.',
+        plantingInfo: [
+          'Soak seed clusters in warm water for 2 hours before sowing 1.5 cm deep.',
+          'Thin to 10 cm apart once seedlings are 5 cm tall.',
+        ],
+        companions: [
+          { name: 'Onions', note: 'Ideal space-saving companion.' },
+          { name: 'Lettuce', note: 'Thrives in the same cool window.' },
+        ],
+        avoid: 'Climbing beans.',
+        growingInfo: [
+          'Both the roots and young leaves are delicious in salads or sautéed.',
+        ],
+        container: '15–20 Litres (25 cm deep)',
+      },
+      {
+        id: 'broccoli',
+        name: 'Broccoli',
+        botanical: 'Brassica oleracea var. italica',
+        type: 'Vegetable',
+        category: 'leafy',
+        season: 'Cool',
+        popular: 15,
+        daysToHarvest: 80,
+        harvestRange: '70–95 days',
+        harvestTips: [
+          'Cut the main head while buds are tight, dark green, and firm—before any yellow flowers open.',
+          'Leave the plant in place to harvest smaller side-shoots for several extra weeks.',
+        ],
+        seedMonths: [1, 2, 3, 4],
+        plantMonths: [2, 3, 4, 5, 6],
+        harvestMonths: [5, 6, 7, 8, 9],
+        whenToPlant: 'Start seed trays Feb–Apr; transplant Mar–Jul for crisp SEQ winter heads.',
+        plantingInfo: [
+          'Space 45–50 cm apart in rich, firm soil with full winter sun.',
+          'Apply lime/dolomite if soil is acidic to prevent clubroot.',
+        ],
+        companions: [
+          { name: 'Onions', note: 'Masks scent from cabbage moth.' },
+          { name: 'Beetroot', note: 'Good low companion.' },
+        ],
+        avoid: 'Tomatoes and strawberries.',
+        growingInfo: [
+          'SEQ Pest Watch: Cover immediately with fine insect netting to block Cabbage White Butterfly.',
+          'After cutting the main head, leave the plant to harvest side-shoots for weeks.',
+        ],
+        container: '25–30 Litres (35 cm wide × 30 cm deep)',
+      },
+      {
+        id: 'cauliflower',
+        name: 'Cauliflower',
+        botanical: 'Brassica oleracea var. botrytis',
+        type: 'Vegetable',
+        category: 'leafy',
+        season: 'Cool',
+        popular: 16,
+        daysToHarvest: 95,
+        harvestRange: '85–115 days',
+        harvestTips: [
+          'Cut heads when firm, compact, and creamy white before curds begin to separate.',
+          'Tie outer leaves gently over forming heads to blanch and protect from winter sun.',
+        ],
+        seedMonths: [1, 2, 3],
+        plantMonths: [2, 3, 4, 5],
+        harvestMonths: [5, 6, 7, 8],
+        whenToPlant: 'Start seed trays Feb–Mar; transplant Mar–Jun so heads form in the coolest months.',
+        plantingInfo: [
+          'Space 50–60 cm apart in compost-rich soil with consistent moisture.',
+          'Tie outer leaves gently over the forming white curd to protect from sun yellowing.',
+        ],
+        companions: [
+          { name: 'Onions', note: 'Deters brassica pests.' },
+        ],
+        avoid: 'Tomatoes, capsicum, and strawberries.',
+        growingInfo: [
+          'Net early against cabbage white butterfly caterpillars.',
+        ],
+        container: '30–35 Litres (40 cm deep)',
+      },
+      {
+        id: 'cabbage',
+        name: 'Cabbage',
+        botanical: 'Brassica oleracea var. capitata',
+        type: 'Vegetable',
+        category: 'leafy',
+        season: 'Cool',
+        popular: 17,
+        daysToHarvest: 90,
+        harvestRange: '75–110 days',
+        harvestTips: [
+          'Harvest when heads feel solid and heavy when squeezed gently.',
+          'Cut at the base with a sharp knife; keep in the fridge crisper for weeks.',
+        ],
+        seedMonths: [1, 2, 3, 4],
+        plantMonths: [2, 3, 4, 5, 6],
+        harvestMonths: [5, 6, 7, 8, 9],
+        whenToPlant: 'Transplant Mar–Jul in South East Queensland.',
+        plantingInfo: [
+          'Space 45–55 cm apart in firm, fertile soil.',
+          'Feed with liquid fertiliser every 2 weeks during leafy growth.',
+        ],
+        companions: [
+          { name: 'Rosemary', note: 'Confuses cabbage moth.' },
+        ],
+        avoid: 'Strawberries and tomatoes.',
+        growingInfo: [
+          'Use Dipel (organic Bt) or exclusion netting to stop caterpillars.',
+        ],
+        container: '25–30 Litres (35 cm wide × 30 cm deep)',
+      },
+      {
+        id: 'silverbeet',
+        name: 'Spinach / Silverbeet',
+        botanical: 'Beta vulgaris subsp. vulgaris',
+        type: 'Vegetable',
+        category: 'leafy',
+        season: 'Both',
+        popular: 18,
+        daysToHarvest: 55,
+        harvestRange: '45–65 days',
+        harvestTips: [
+          'Twist or slice off outer stalks near the base—never pull the whole crown.',
+          'Regular picking encourages continuous fresh leaf growth for months.',
+        ],
+        seedMonths: [2, 3, 4, 5, 6, 7, 8],
+        plantMonths: [2, 3, 4, 5, 6, 7, 8, 9],
+        harvestMonths: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        whenToPlant: 'Silverbeet grows almost year-round in SEQ (best Mar–Oct). True English spinach prefers May–Aug.',
+        plantingInfo: [
+          'Space 30 cm apart in rich soil with morning sun / light afternoon shade in summer.',
+          'Keep soil moist for tender, less bitter leaves.',
+        ],
+        companions: [
+          { name: 'Beans', note: 'Great nutrient partner.' },
+          { name: 'Onions', note: 'Pest deterrent.' },
+        ],
+        avoid: 'Potatoes.',
+        growingInfo: [
+          'Harvest outer stalks by twisting off at the base—never pull the whole plant.',
+        ],
+        container: '20 Litres (30 cm wide × 25 cm deep)',
+      },
+      {
+        id: 'snow-peas',
+        name: 'Snow Peas',
+        botanical: 'Pisum sativum var. saccharatum',
+        type: 'Vegetable',
+        category: 'legume',
+        season: 'Cool',
+        popular: 19,
+        daysToHarvest: 65,
+        harvestRange: '60–75 days',
+        harvestTips: [
+          'Pick pods while flat, tender, and crisp—before seeds swell inside.',
+          'Use two hands when picking so you do not tear delicate vines.',
+        ],
+        seedMonths: [],
+        plantMonths: [3, 4, 5, 6, 7],
+        harvestMonths: [5, 6, 7, 8, 9],
+        whenToPlant: 'Direct sow Apr–Aug in SEQ for crisp winter pods.',
+        plantingInfo: [
+          'Direct sow 2.5 cm deep, 5–8 cm apart, along a 1.5–1.8 m trellis.',
+          'Avoid over-watering before seeds sprout to prevent rot.',
+        ],
+        companions: [
+          { name: 'Carrots', note: 'Good root companion.' },
+        ],
+        avoid: 'Onions and garlic.',
+        growingInfo: [
+          'Pick flat, tender pods daily to keep vines productive.',
+        ],
+        container: '20 Litres with trellis (30 cm deep)',
+      },
+      {
+        id: 'onions',
+        name: 'Onions',
+        botanical: 'Allium cepa',
+        type: 'Vegetable',
+        category: 'root',
+        season: 'Cool',
+        popular: 20,
+        daysToHarvest: 140,
+        harvestRange: '120–160 days',
+        harvestTips: [
+          'Stop watering once tops fall over naturally, then lift bulbs on a dry day.',
+          'Cure bulbs in a shaded, airy spot for 2 weeks until papery skins rustle.',
+        ],
+        seedMonths: [2, 3, 4],
+        plantMonths: [3, 4, 5, 6],
+        harvestMonths: [8, 9, 10, 11],
+        whenToPlant: 'Sow Apr–Jul (choose short-day subtropical varieties like Early Cream Gold or Red Creole).',
+        plantingInfo: [
+          'Space 10 cm apart with the bulb base sitting just at soil level.',
+          'Full sun and free-draining soil prevent bulb rot.',
+        ],
+        companions: [
+          { name: 'Carrots', note: 'Mutual pest protection.' },
+          { name: 'Tomatoes', note: 'Deters sap-suckers.' },
+        ],
+        avoid: 'Beans and snow peas.',
+        growingInfo: [
+          'Stop watering once tops fall over naturally, then cure bulbs in a dry airy spot.',
+        ],
+        container: '15–20 Litres (wide shallow trough, 20 cm deep)',
+      },
+      {
+        id: 'basil',
+        name: 'Basil',
+        botanical: 'Ocimum basilicum',
+        type: 'Herb',
+        category: 'herb',
+        season: 'Warm',
+        popular: 8,
+        daysToHarvest: 35,
+        harvestRange: '30–45 days',
+        harvestTips: [
+          'Pinch stem tips just above a pair of leaves to encourage lush, branching growth.',
+          'Avoid storing in the fridge—fresh sprigs keep best in a glass of water on the kitchen bench.',
+        ],
+        seedMonths: [7, 8],
+        plantMonths: [8, 9, 10, 11, 0, 1, 2],
+        harvestMonths: [9, 10, 11, 0, 1, 2, 3, 4],
+        whenToPlant: 'Plant Sep–Mar. Loves warm SEQ weather; pinch out flower spikes to prolong leaf harvest.',
+        plantingInfo: [
+          'Space 25–30 cm apart in full sun to light afternoon shade.',
+          'Water the soil, not the leaves, to reduce downy mildew.',
+        ],
+        companions: [
+          { name: 'Tomatoes', note: 'Classic flavour & pest partner.' },
+          { name: 'Capsicum', note: 'Deters aphids & thrips.' },
+        ],
+        avoid: 'Rue.',
+        growingInfo: [
+          'Harvest by pinching stem tips just above a pair of leaves for bushy growth.',
+        ],
+        container: '8–12 Litres (25 cm wide)',
+      },
+      {
+        id: 'coriander',
+        name: 'Coriander',
+        botanical: 'Coriandrum sativum',
+        type: 'Herb',
+        category: 'herb',
+        season: 'Cool',
+        popular: 21,
+        daysToHarvest: 40,
+        harvestRange: '35–50 days',
+        harvestTips: [
+          'Snip outer stems for fresh leaves before plants bolt to seed.',
+          'If plants flower, let them set seed to harvest aromatic coriander spice.',
+        ],
+        seedMonths: [],
+        plantMonths: [2, 3, 4, 5, 6, 7, 8],
+        harvestMonths: [3, 4, 5, 6, 7, 8, 9],
+        whenToPlant: 'Direct sow Mar–Sep. Bolts straight to seed in Brisbane summer heat.',
+        plantingInfo: [
+          'Direct sow every 3 weeks for a continuous supply of fresh leaves.',
+          'Choose slow-bolt varieties for spring plantings.',
+        ],
+        companions: [
+          { name: 'Carrots', note: 'Attracts beneficial hoverflies.' },
+        ],
+        avoid: 'Fennel.',
+        growingInfo: [
+          'If plants bolt, let flowers attract beneficial insects and collect the coriander seeds!',
+        ],
+        container: '10–15 Litres (25 cm deep)',
+      },
+      {
+        id: 'parsley',
+        name: 'Parsley',
+        botanical: 'Petroselinum crispum',
+        type: 'Herb',
+        category: 'herb',
+        season: 'Both',
+        popular: 22,
+        daysToHarvest: 65,
+        harvestRange: '60–80 days',
+        harvestTips: [
+          'Snip whole outer stems close to the base as needed rather than trimming leaf tips.',
+          'Freeze chopped leaves in olive oil trays for quick year-round cooking.',
+        ],
+        seedMonths: [2, 3, 4, 8, 9],
+        plantMonths: [2, 3, 4, 5, 6, 7, 8, 9],
+        harvestMonths: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        whenToPlant: 'Year-round in SEQ (give light afternoon shade in Dec–Feb).',
+        plantingInfo: [
+          'Soak seeds overnight before sowing 0.5 cm deep—germination takes 2–3 weeks.',
+          'Space 25 cm apart in rich, moist soil.',
+        ],
+        companions: [
+          { name: 'Tomatoes', note: 'Attracts beneficial predatory insects.' },
+        ],
+        avoid: 'Mint (too aggressive).',
+        growingInfo: [
+          'Snip outer stems close to the base as needed.',
+        ],
+        container: '10–15 Litres (25 cm deep)',
+      },
+      {
+        id: 'rosemary',
+        name: 'Rosemary',
+        botanical: 'Salvia rosmarinus',
+        type: 'Herb',
+        category: 'herb',
+        season: 'Both',
+        popular: 23,
+        daysToHarvest: 90,
+        harvestRange: 'Year-round (from establishment)',
+        harvestTips: [
+          'Snip soft green sprigs anytime—never cut back into thick bare old wood.',
+          'Peak aroma is in the morning before hot midday sun.',
+        ],
+        seedMonths: [],
+        plantMonths: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        harvestMonths: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        whenToPlant: 'Plant seedlings or cuttings year-round in SEQ in very free-draining soil.',
+        plantingInfo: [
+          'Full sun and dry, gravelly/sandy soil prevent root rot in summer wet spells.',
+          'Space 60–90 cm apart (woody evergreen shrub).',
+        ],
+        companions: [
+          { name: 'Cabbage', note: 'Masks scent from cabbage moth.' },
+        ],
+        avoid: 'Water-loving herbs like mint in the same pot.',
+        growingInfo: [
+          'Lightly prune after flowering to keep plants compact and woody-free.',
+        ],
+        container: '20–25 Litres (terracotta ideal for drainage)',
+      },
+      {
+        id: 'strawberries',
+        name: 'Strawberries',
+        botanical: 'Fragaria × ananassa',
+        type: 'Fruit',
+        category: 'fruit',
+        season: 'Cool',
+        popular: 24,
+        daysToHarvest: 75,
+        harvestRange: '60–90 days from planting',
+        harvestTips: [
+          'Pick when berries are completely red right up to the cap—they do not sweeten further after picking.',
+          'Snip with a small piece of stem attached to prevent bruising.',
+        ],
+        seedMonths: [],
+        plantMonths: [2, 3, 4, 5],
+        harvestMonths: [5, 6, 7, 8, 9, 10],
+        whenToPlant: 'Plant bare-root runners or seedlings Mar–Jun in SEQ for sweet winter/spring berries.',
+        plantingInfo: [
+          'Keep the crown level with the soil surface—never bury the crown.',
+          'Mulch cleanly with sugar cane straw to keep fruit off damp soil.',
+        ],
+        companions: [
+          { name: 'Lettuce', note: 'Low-growing living mulch.' },
+        ],
+        avoid: 'Cabbage, broccoli, and tomatoes.',
+        growingInfo: [
+          'Net bushes early to protect ripe berries from birds.',
+          'Feed with liquid potassium fertiliser every 2 weeks during fruiting.',
+        ],
+        container: '15–20 Litres hanging basket or strawberry tower',
+      },
+      {
+        id: 'passionfruit',
+        name: 'Passionfruit',
+        botanical: 'Passiflora edulis',
+        type: 'Fruit',
+        category: 'fruit',
+        season: 'Warm',
+        popular: 25,
+        daysToHarvest: 270,
+        harvestRange: '9–12 months from grafted vine',
+        harvestTips: [
+          'Ripe fruit drops naturally to the ground—collect daily for peak flavour.',
+          'Slightly wrinkled skin actually means sweeter, richer pulp inside!',
+        ],
+        seedMonths: [],
+        plantMonths: [8, 9, 10, 2, 3],
+        harvestMonths: [11, 0, 1, 2, 3, 5, 6],
+        whenToPlant: 'Plant grafted vines (like Nellie Kelly) in Sep–Nov or Mar–Apr in SEQ.',
+        plantingInfo: [
+          'Provide a heavy-duty fence or wire trellis; vines grow rapidly in SEQ.',
+          'Keep mulch pulled 10 cm back from the main stem to prevent collar rot.',
+        ],
+        companions: [
+          { name: 'Basil', note: 'Great groundcover near the sunny fence base.' },
+        ],
+        avoid: 'Deep digging near the shallow feeder roots.',
+        growingInfo: [
+          'Feed generously with organic citrus/fruit tree fertiliser in spring and autumn.',
+          'Ripe fruit drops naturally—collect daily from under the vine.',
+        ],
+        container: '60+ Litres half-wine barrel with sturdy trellis',
+      },
+    ];
+
+    // Monthly Garden Tasks for SEQ / Southern Hemisphere
+    const MONTHLY_TASKS = {
+      0: { // Jan
+        seedTrays: ['Start brassica seeds (broccoli, cabbage) in cool shade', 'Start heat-tolerant tomato seeds for autumn'],
+        plantNow: ['Direct sow snake beans & bush beans', 'Plant sweet potato slips & pumpkin mounds', 'Transplant basil, eggplant & capsicum'],
+        prepCare: ['Top up sugar cane mulch (7–10 cm) to protect roots from heat', 'Inspect drip irrigation & water early mornings', 'Watch for Queensland Fruit Fly on fruiting crops', 'Rig 30–50% shade cloth over tender greens'],
+      },
+      1: { // Feb
+        seedTrays: ['Start lettuce, broccoli, cauliflower & cabbage trays', 'Start autumn tomato & capsicum seedlings'],
+        plantNow: ['Direct sow cucumber, zucchini & bush beans', 'Transplant heat-tolerant tomatoes late Feb'],
+        prepCare: ['Check brassica seedlings for cabbage white butterfly', 'Feed fruiting vines with liquid potassium', 'Clear spent summer beds and add compost'],
+      },
+      2: { // Mar
+        seedTrays: ['Start snow peas (direct soon), lettuce, coriander & silverbeet', 'Start broccoli, cauliflower & onion trays'],
+        plantNow: ['Plant strawberry runners & seedlings', 'Direct sow carrots, beetroot & lettuce', 'Transplant brassicas & autumn tomatoes'],
+        prepCare: ['Prime autumn planting! Refresh beds with aged compost & manure', 'Install insect netting over newly planted brassicas', 'Reduce shade cloth as UV intensity eases'],
+      },
+      3: { // Apr
+        seedTrays: ['Start onion, leek, spinach & cool-season lettuce trays'],
+        plantNow: ['Direct sow snow peas, carrots, beetroot & coriander', 'Transplant broccoli, cabbage, cauliflower & strawberries'],
+        prepCare: ['Mulch beds lightly (5–7 cm) to retain autumn moisture', 'Stake peas & brassicas against autumn breezes', 'Apply organic Bt (Dipel) if caterpillars appear'],
+      },
+      4: { // May
+        seedTrays: ['Start succession trays of lettuce & silverbeet'],
+        plantNow: ['Plant garlic cloves, onions & snow peas', 'Direct sow carrots, beetroot & coriander', 'Plant bare-root strawberries'],
+        prepCare: ['Check drainage before cool winter rains', 'Feed strawberries with potash as flowers form', 'Prep outer/low-lying beds for rare light frosts'],
+      },
+      5: { // Jun
+        seedTrays: ['Start winter-hardy lettuce & English spinach trays'],
+        plantNow: ['Transplant onions, cabbage & broccoli', 'Direct sow snow peas & carrots'],
+        prepCare: ['Protect tender tropicals (passionfruit/basil) with frost cloth on still clear nights', 'Harvest citrus & winter brassicas', 'Water in the morning so foliage dries before evening chill'],
+      },
+      6: { // Jul
+        seedTrays: ['Start spring tomato, capsicum, eggplant & chilli trays indoors/warm spot'],
+        plantNow: ['Final sowing of snow peas, coriander & carrots', 'Plant rosemary & perennial herbs'],
+        prepCare: ['Winter pruning of deciduous fruit trees & passionfruit', 'Build & enrich spring garden beds with compost', 'Watch for rare light frosts in Regents Park low spots'],
+      },
+      7: { // Aug
+        seedTrays: ['Start cucumber, zucchini, basil & watermelon seed trays'],
+        plantNow: ['Transplant early spring tomatoes (protect if cold snaps)', 'Direct sow late carrots & beetroot'],
+        prepCare: ['Flush and test drip lines before spring warmth arrives', 'Add organic fertiliser & trace elements to fruiting beds', 'Clear out spent winter brassicas'],
+      },
+      8: { // Sep
+        seedTrays: ['Succession sow basil & warm herbs'],
+        plantNow: ['Prime spring planting: Tomatoes, capsicum, cucumber, zucchini, beans, sweet corn', 'Plant sweet potato slips & passionfruit vines'],
+        prepCare: ['Lay fresh sugar cane mulch around new seedlings', 'Set up trellises for beans, cucumbers & tomatoes', 'Start Queensland Fruit Fly trap monitoring'],
+      },
+      9: { // Oct
+        seedTrays: ['Start succession cucumber & zucchini if needed'],
+        plantNow: ['Direct sow snake beans, pumpkin, watermelon & sweet corn', 'Transplant eggplant, capsicum & basil'],
+        prepCare: ['Bag developing fruit against fruit fly', 'Feed heavy feeders fortnightly with liquid organic fertiliser', 'Increase watering frequency as temperatures rise'],
+      },
+      10: { // Nov
+        seedTrays: ['Start heat-loving herb trays (basil, lemongrass)'],
+        plantNow: ['Direct sow snake beans, sweet corn & pumpkin', 'Plant sweet potato slips'],
+        prepCare: ['Deep-water beds early morning ahead of summer storms', 'Check tomato stakes & ties against wind gusts', 'Top up mulch before peak December heat'],
+      },
+      11: { // Dec
+        seedTrays: ['Prepare shaded seed trays for early brassicas (late Dec)'],
+        plantNow: ['Direct sow snake beans, pumpkin, watermelon & sweet potato slips', 'Plant heat-loving herbs like basil & rosemary'],
+        prepCare: ['Peak Summer Heat: Mulch 7–10 cm deep & water deeply early mornings', 'Rig shade cloth over lettuce, strawberries & young seedlings', 'Harvest tomatoes, beans, cucumbers & basil regularly', 'Monitor for fruit fly, spider mites & fungal blight in humidity'],
+      },
+    };
+
+    // Helper: shift month arrays slightly for cooler southern states
+    function shiftMonths(arr, offset) {
+      if (!arr || arr.length === 0 || offset === 0) return arr;
+      return arr.map((m) => (m + offset + 12) % 12);
+    }
+
+    // Helper: build visual N-P-K card HTML matching the GardenGuide aesthetic
+    function renderNpkCard(npkArr) {
+      const [n, p, k] = npkArr;
+      return `
+        <div class="bg-white rounded-2xl p-5 border border-emerald-900/10 shadow-sm flex flex-col items-center justify-center my-2">
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-[240px] text-center">
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-serif-heading text-3xl font-bold text-charcoal leading-none">${n}</span>
+              <span class="w-12 h-12 rounded-xl bg-botanical text-white font-serif-heading text-lg font-bold flex items-center justify-center shadow-sm">N</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-serif-heading text-3xl font-bold text-charcoal leading-none">${p}</span>
+              <span class="w-12 h-12 rounded-xl bg-botanical text-white font-serif-heading text-lg font-bold flex items-center justify-center shadow-sm">P</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-serif-heading text-3xl font-bold text-charcoal leading-none">${k}</span>
+              <span class="w-12 h-12 rounded-xl bg-botanical text-white font-serif-heading text-lg font-bold flex items-center justify-center shadow-sm">K</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Determine dynamic "Next Task" label & priority score for sorting
+    function getPlantAction(plant, zone) {
+      const m = CURRENT_MONTH;
+      const seedM = shiftMonths(plant.seedMonths, zone.offset);
+      const plantM = shiftMonths(plant.plantMonths, zone.offset);
+      const harvestM = shiftMonths(plant.harvestMonths, zone.offset);
+
+      if (plantM.includes(m)) {
+        return { label: 'Plant Now', sub: 'Direct sow or transplant', badge: 'bg-botanical text-white', priority: 1 };
+      }
+      if (seedM.includes(m)) {
+        return { label: 'Start Seed Trays', sub: 'Prepare seedlings now', badge: 'bg-amber-600 text-white', priority: 2 };
+      }
+      if (harvestM.includes(m)) {
+        return { label: 'Harvest Ready', sub: 'Maintain & pick regularly', badge: 'bg-emerald-100 text-botanicalDark', priority: 3 };
+      }
+      for (let i = 1; i <= 12; i++) {
+        const next = (m + i) % 12;
+        if (seedM.includes(next)) {
+          return { label: `Wait until ${FULL_MONTHS[next]}`, sub: 'Start seed trays then', badge: 'bg-gray-100 text-gray-600', priority: 4 + i };
+        }
+        if (plantM.includes(next)) {
+          return { label: `Wait until ${FULL_MONTHS[next]}`, sub: 'Plant window opens then', badge: 'bg-gray-100 text-gray-600', priority: 4 + i };
+        }
+      }
+      return { label: 'Year-Round', sub: 'Plant anytime', badge: 'bg-emerald-100 text-botanicalDark', priority: 3 };
+    }
+
+    // Render top Location & Live Season Header Card
+    function renderHeaderCard() {
+      const zone = getClimateZone(state.postcode);
+      document.getElementById('headerDateBadge').textContent = `${CURRENT_DAY} ${MONTHS[CURRENT_MONTH]} ${NOW.getFullYear()} • AEST`;
+      document.getElementById('locationTitle').textContent = zone.display;
+      document.getElementById('seasonStatusBadge').textContent = zone.statusByMonth(CURRENT_MONTH);
+
+      const bar = document.getElementById('seasonTimelineBar');
+      bar.innerHTML = zone.segments.map(s => `<div style="width:${(s.span / 12) * 100}%; background:${s.color};" title="${s.label || ''}"></div>`).join('');
+
+      const dayPct = ((CURRENT_MONTH + (CURRENT_DAY / 31)) / 12) * 100;
+      document.getElementById('seasonTodayMarker').style.left = `${Math.min(98, Math.max(2, dayPct))}%`;
+
+      const legend = document.getElementById('seasonLegend');
+      legend.innerHTML = zone.legend.map(l => `
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${l.color};"></span>
+          ${l.text}
+        </span>
+      `).join('') + `
+        <span class="inline-flex items-center gap-1.5 font-semibold text-charcoal">
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal inline-block"></span>
+          Today (${CURRENT_DAY} ${MONTHS[CURRENT_MONTH]})
+        </span>
+      `;
+    }
+
+    // Tab switching
+    function switchTab(tab) {
+      ['plants', 'tasks', 'water'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-botanical text-white shadow-sm';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-gray-600 hover:bg-sageBg';
+        }
+      });
+      if (tab === 'tasks') renderTasksView();
+      if (tab === 'water') updateWaterCalc();
+    }
+
+    // Render Plants Catalog Grid
+    function renderPlants() {
+      const zone = getClimateZone(state.postcode);
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+      const typeFilter = document.getElementById('typeSelect').value;
+      const seasonFilter = document.getElementById('seasonSelect').value;
+
+      let list = PLANTS.map(p => ({ ...p, action: getPlantAction(p, zone) }));
+
+      if (query) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(query) ||
+          p.botanical.toLowerCase().includes(query) ||
+          p.type.toLowerCase().includes(query)
+        );
+      }
+      if (state.showFavsOnly) {
+        list = list.filter(p => state.favourites.includes(p.id));
+      }
+      if (typeFilter !== 'All') {
+        list = list.filter(p => p.type === typeFilter);
+      }
+      if (seasonFilter !== 'All') {
+        list = list.filter(p => p.season === seasonFilter);
+      }
+
+      if (sortBy === 'action') list.sort((a, b) => a.action.priority - b.action.priority || a.popular - b.popular);
+      else if (sortBy === 'popular') list.sort((a, b) => a.popular - b.popular);
+      else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      else if (sortBy === 'days') list.sort((a, b) => a.daysToHarvest - b.daysToHarvest);
+
+      document.getElementById('plantCountLabel').textContent = `Showing ${list.length} plant${list.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('plantsGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-emerald-900/10 text-gray-500">
+            <p class="font-semibold text-charcoal">No plants match your filters.</p>
+            <p class="text-xs mt-1">Try clearing your search or toggling off "Show Favourites".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isFav = state.favourites.includes(p.id);
+        const seasonColor = p.season === 'Warm' ? 'text-amber-700 bg-amber-50 border-amber-200/70'
+          : p.season === 'Cool' ? 'text-sky-700 bg-sky-50 border-sky-200/70'
+          : 'text-purple-700 bg-purple-50 border-purple-200/70';
+        const seasonLabel = p.season === 'Warm' ? '☀ Warm' : p.season === 'Cool' ? '❄ Cool' : '✦ Both';
+        const typeColor = p.type === 'Fruit' ? 'bg-rose-50 text-rose-700'
+          : p.type === 'Herb' ? 'bg-emerald-50 text-emerald-700'
+          : 'bg-green-50 text-botanical';
+
+        return `
+          <article
+            onclick="openPlantModal('${p.id}')"
+            class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10 hover:border-botanical/40 hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif-heading text-lg font-bold text-charcoal leading-snug">${p.name}</h3>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleFavourite('${p.id}')"
+                  class="p-1 -mr-1 -mt-1 rounded-lg hover:bg-gray-100 cursor-pointer"
+                  aria-label="Favourite ${p.name}"
+                >
+                  <svg class="w-5 h-5 ${isFav ? 'text-amber-500 fill-amber-400' : 'text-gray-300'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${seasonColor}">${seasonLabel}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${typeColor}">${p.type}</span>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-gray-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Next Task</p>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${p.action.badge}">${p.action.label}</span>
+                <span class="text-xs text-gray-500 font-medium">${p.daysToHarvest} days</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Favourites logic
+    function toggleFavourite(id) {
+      if (state.favourites.includes(id)) {
+        state.favourites = state.favourites.filter(f => f !== id);
+      } else {
+        state.favourites.push(id);
+      }
+      localStorage.setItem('sg_favs', JSON.stringify(state.favourites));
+      renderPlants();
+      if (state.activePlantId === id) updateModalFavBtn(id);
+    }
+
+    function toggleShowFavourites() {
+      state.showFavsOnly = !state.showFavsOnly;
+      const btn = document.getElementById('favToggleBtn');
+      const icon = document.getElementById('favToggleIcon');
+      if (state.showFavsOnly) {
+        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer border-amber-400 bg-amber-50 text-amber-800';
+        icon.setAttribute('fill', 'currentColor');
+        icon.classList.replace('text-gray-400', 'text-amber-500');
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition cursor-pointer border-gray-200 text-gray-700 hover:bg-gray-50';
+        icon.setAttribute('fill', 'none');
+        icon.classList.replace('text-amber-500', 'text-gray-400');
+      }
+      renderPlants();
+    }
+
+    // Plant Detail Modal
+    function openPlantModal(id) {
+      const p = PLANTS.find(x => x.id === id);
+      if (!p) return;
+      state.activePlantId = id;
+      const zone = getClimateZone(state.postcode);
+      const profile = CARE_PROFILES[p.category] || CARE_PROFILES.fruiting;
+      const fert = p.fertilizing || profile.fertilizing;
+      const add = p.additional || profile.additional;
+
+      const seedM = shiftMonths(p.seedMonths, zone.offset);
+      const plantM = shiftMonths(p.plantMonths, zone.offset);
+      const harvestM = shiftMonths(p.harvestMonths, zone.offset);
+
+      updateModalFavBtn(id);
+
+      const timelineCells = MONTHS.map((mName, idx) => {
+        const isSeed = seedM.includes(idx);
+        const isPlant = plantM.includes(idx);
+        const isHarvest = harvestM.includes(idx);
+        const isToday = idx === CURRENT_MONTH;
+        let bg = 'bg-gray-100';
+        if (isHarvest) bg = 'bg-amber-400';
+        if (isSeed) bg = 'bg-emerald-300';
+        if (isPlant) bg = 'bg-botanical';
+        return `
+          <div class="flex flex-col items-center gap-1 relative">
+            <div class="w-full h-3 rounded-sm ${bg} ${isToday ? 'ring-2 ring-charcoal ring-offset-1' : ''}" title="${mName}: ${isPlant ? 'Plant' : isSeed ? 'Seed Trays' : isHarvest ? 'Harvest' : 'Rest'}"></div>
+            <span class="text-[10px] font-medium ${isToday ? 'text-charcoal font-bold' : 'text-gray-500'}">${mName[0]}</span>
+          </div>
+        `;
+      }).join('');
+
+      const varietyHtml = (p.varietyBreakdown && p.varietyBreakdown.length) ? `
+        <ul class="list-[circle] pl-5 mt-1.5 space-y-1 text-sm text-gray-600">
+          ${p.varietyBreakdown.map(v => `<li>${v}</li>`).join('')}
+        </ul>
+      ` : '';
+
+      document.getElementById('plantModalBody').innerHTML = `
+        <div>
+          <h2 class="font-serif-heading text-3xl font-bold text-charcoal leading-tight">${p.name}</h2>
+          <p class="font-serif-heading italic text-base text-gray-500 mt-0.5">${p.botanical}</p>
+        </div>
+
+        <!-- Planting Timeline -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+          <h3 class="font-serif-heading text-lg font-bold text-charcoal mb-3">Your Planting Timeline (${zone.code})</h3>
+          <div class="grid grid-cols-12 gap-1">${timelineCells}</div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-gray-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>Seed Trays</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-botanical"></span>Plant / Direct Sow</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Harvest</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-charcoal"><span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>Today</span>
+          </div>
+        </div>
+
+        <!-- Quick Info Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-900/10">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Season</p>
+            <p class="text-base font-bold text-charcoal mt-0.5">${p.season} Season</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-900/10">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Days to Harvest</p>
+            <p class="text-base font-bold text-charcoal mt-0.5">${p.daysToHarvest} days</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">When to Plant (${zone.name})</p>
+          <p class="text-sm text-charcoal mt-1 leading-relaxed font-medium">${p.whenToPlant}</p>
+        </div>
+
+        <!-- Planting Information -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+          <h3 class="font-serif-heading text-lg font-bold text-charcoal mb-2">Planting Information</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-700">
+            ${p.plantingInfo.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Companion Plants -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10 space-y-3">
+          <h3 class="font-serif-heading text-lg font-bold text-charcoal">Companion Plants</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${p.companions.map(c => `
+              <div class="bg-sageBg rounded-xl p-3 border border-emerald-900/10">
+                <p class="font-semibold text-sm text-botanicalDark">${c.name}</p>
+                <p class="text-xs text-gray-600 mt-0.5">${c.note}</p>
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/70 rounded-xl p-2.5">
+            <strong>Avoid planting near:</strong> ${p.avoid}
+          </p>
+        </div>
+
+        <!-- Growing Information -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+          <h3 class="font-serif-heading text-lg font-bold text-charcoal mb-2">Growing Information</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-700">
+            ${p.growingInfo.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Container Size (Metric) -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+          <h3 class="font-serif-heading text-lg font-bold text-charcoal">Container Size</h3>
+          <p class="text-base font-bold text-botanical mt-1">${p.container}</p>
+          <p class="text-xs text-gray-500 mt-0.5">Recommended minimum pot volume for optimal root growth and moisture stability.</p>
+        </div>
+
+        <!-- NEW: Fertilizing & NPK Cards -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-900/10 space-y-5">
+          <h3 class="font-serif-heading text-2xl font-bold text-charcoal">Fertilizing</h3>
+
+          <div class="space-y-2.5">
+            <h4 class="font-serif-heading text-lg font-bold text-charcoal">Initial Planting</h4>
+            ${renderNpkCard(fert.initial.npk)}
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
+              ${fert.initial.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100 space-y-2.5">
+            <h4 class="font-serif-heading text-lg font-bold text-charcoal">During Growth</h4>
+            ${renderNpkCard(fert.growth.npk)}
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
+              ${fert.growth.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- NEW: Expanded Harvest Information -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-900/10 space-y-2.5">
+          <h3 class="font-serif-heading text-2xl font-bold text-charcoal">Harvest Information</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
+            <li><strong>Days until harvest:</strong> ${p.harvestRange || `${p.daysToHarvest} days`}.</li>
+            ${(p.harvestTips || []).map((t, idx) => `<li>${t}${idx === 0 ? varietyHtml : ''}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- NEW: Additional Information -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-900/10 space-y-4">
+          <h3 class="font-serif-heading text-2xl font-bold text-charcoal">Additional Information</h3>
+
+          <div class="space-y-3.5 text-sm text-gray-700 leading-relaxed">
+            <div>
+              <h4 class="font-serif-heading text-base font-bold text-charcoal mb-1">Common Issues</h4>
+              <ul class="list-disc pl-5"><li>${add.issues}</li></ul>
+            </div>
+            <div>
+              <h4 class="font-serif-heading text-base font-bold text-charcoal mb-1">Pest Prevention</h4>
+              <ul class="list-disc pl-5"><li>${add.pests}</li></ul>
+            </div>
+            <div>
+              <h4 class="font-serif-heading text-base font-bold text-charcoal mb-1">Mulching</h4>
+              <ul class="list-disc pl-5"><li>${add.mulching}</li></ul>
+            </div>
+            <div>
+              <h4 class="font-serif-heading text-base font-bold text-charcoal mb-1">Support Options</h4>
+              <ul class="list-disc pl-5"><li>${add.support}</li></ul>
+            </div>
+            <div>
+              <h4 class="font-serif-heading text-base font-bold text-charcoal mb-1">Pruning Techniques</h4>
+              <ul class="list-disc pl-5"><li>${add.pruning}</li></ul>
+            </div>
+            <div>
+              <h4 class="font-serif-heading text-base font-bold text-charcoal mb-1">Extended Harvest</h4>
+              <ul class="list-disc pl-5"><li>${add.extendedHarvest}</li></ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('plantModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalFavBtn(id) {
+      const isFav = state.favourites.includes(id);
+      const btn = document.getElementById('modalFavBtn');
+      const txt = document.getElementById('modalFavText');
+      if (isFav) {
+        btn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-400 bg-amber-50 text-amber-800 cursor-pointer';
+        txt.textContent = '★ Saved';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 cursor-pointer';
+        txt.textContent = '☆ Save';
+      }
+    }
+
+    function toggleModalFavourite() {
+      if (state.activePlantId) toggleFavourite(state.activePlantId);
+    }
+
+    function closePlantModal() {
+      document.getElementById('plantModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      state.activePlantId = null;
+    }
+
+    function handlePlantModalBackdrop(e) {
+      if (e.target.id === 'plantModal') closePlantModal();
+    }
+
+    // Monthly Garden Tasks View
+    function renderTasksView() {
+      const zone = getClimateZone(state.postcode);
+      document.getElementById('tasksZoneNote').textContent = `Tailored for ${zone.display}`;
+
+      const pills = document.getElementById('monthSelectorPills');
+      pills.innerHTML = MONTHS.map((m, idx) => {
+        const active = idx === state.selectedTaskMonth;
+        const isCurrent = idx === CURRENT_MONTH;
+        return `
+          <button
+            type="button"
+            onclick="selectTaskMonth(${idx})"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
+              active ? 'bg-botanical text-white shadow-sm' : isCurrent ? 'bg-botanicalLight text-botanical border border-botanical/30' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            }"
+          >${m}${isCurrent ? ' •' : ''}</button>
+        `;
+      }).join('');
+
+      const data = MONTHLY_TASKS[state.selectedTaskMonth];
+      const groups = [
+        { key: 'seedTrays', title: 'Seed Trays to Prepare', icon: '🌱', items: data.seedTrays },
+        { key: 'plantNow', title: 'Direct Sow / Transplant Now', icon: '🪴', items: data.plantNow },
+        { key: 'prepCare', title: 'Garden Prep & Care', icon: '🧰', items: data.prepCare },
+      ];
+
+      let total = 0;
+      let done = 0;
+
+      const container = document.getElementById('tasksContainer');
+      container.innerHTML = groups.map(g => {
+        const itemsHtml = g.items.map((text, idx) => {
+          const taskKey = `${state.selectedTaskMonth}_${g.key}_${idx}`;
+          const checked = !!state.completedTasks[taskKey];
+          total++;
+          if (checked) done++;
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-sageBg transition cursor-pointer select-none">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleTask('${taskKey}')"
+                class="mt-0.5 w-4 h-4 accent-botanical rounded cursor-pointer shrink-0"
+              />
+              <span class="text-sm leading-snug ${checked ? 'line-through text-gray-400' : 'text-charcoal'}">${text}</span>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+            <h3 class="font-serif-heading text-lg font-bold text-charcoal flex items-center gap-2 mb-2 px-1">
+              <span>${g.icon}</span>
+              <span>${g.title}</span>
+            </h3>
+            <div class="divide-y divide-gray-100">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tasksProgressBadge').textContent = `${done} / ${total} done`;
+    }
+
+    function selectTaskMonth(idx) {
+      state.selectedTaskMonth = idx;
+      renderTasksView();
+    }
+
+    function toggleTask(key) {
+      if (state.completedTasks[key]) delete state.completedTasks[key];
+      else state.completedTasks[key] = true;
+      localStorage.setItem('sg_tasks', JSON.stringify(state.completedTasks));
+      renderTasksView();
+    }
+
+    // Refined Metric Watering Calculator (includes Drip Line Length m, Emitter Flow Rate L/hr, Emitter Spacing cm)
+    function updateWaterCalc() {
+      const method = document.getElementById('waterMethod').value;
+      const mmPerWeek = parseFloat(document.getElementById('waterClimate').value) || 25;
+      const len = Math.max(0.2, parseFloat(document.getElementById('bedLength').value) || 1);
+      const wid = Math.max(0.2, parseFloat(document.getElementById('bedWidth').value) || 1);
+
+      const area = len * wid;
+      const litresPerWeek = area * mmPerWeek; // 1 mm over 1 m² = 1 Litre
+
+      document.getElementById('calcAreaDisplay').textContent = `Bed Area: ${area.toFixed(1)} m²`;
+      document.getElementById('calcHeadline').textContent = `${Math.round(litresPerWeek)} Litres / week`;
+
+      const dripConfig = document.getElementById('dripConfigWrapper');
+      const genericFlow = document.getElementById('genericFlowWrapper');
+      const dripMeta = document.getElementById('calcDripMeta');
+      const flowLabel = document.getElementById('flowRateLabel');
+      const flowHint = document.getElementById('flowRateHint');
+
+      if (method === 'drip') {
+        dripConfig.classList.remove('hidden');
+        genericFlow.classList.add('hidden');
+        dripMeta.classList.remove('hidden');
+
+        const dripLenM = Math.max(0.5, parseFloat(document.getElementById('dripLength').value) || 7.5);
+        const emitterLph = Math.max(0.5, parseFloat(document.getElementById('emitterFlow').value) || 2);
+        const spacingCm = Math.max(5, parseFloat(document.getElementById('emitterSpacing').value) || 30);
+
+        const emitterCount = Math.max(1, Math.floor((dripLenM * 100) / spacingCm) + 1);
+        const totalLph = emitterCount * emitterLph;
+        const minsPerWeek = (litresPerWeek / totalLph) * 60;
+        const sessions = mmPerWeek >= 35 ? 4 : 3;
+        const minsPerSession = Math.max(2, Math.round(minsPerWeek / sessions));
+
+        document.getElementById('calcSubtext').innerHTML = `Run drip line for <strong>~${minsPerSession} minutes</strong> per session, <strong>${sessions} times per week</strong> (${Math.round(minsPerWeek)} mins total/week).`;
+        dripMeta.textContent = `Drip Setup: ${dripLenM} m tubing • ${spacingCm} cm spacing (~${emitterCount} emitters) • ${emitterLph} L/hr each = ${totalLph.toFixed(1)} L/hr total output`;
+      } else if (method === 'wicking') {
+        dripConfig.classList.add('hidden');
+        genericFlow.classList.add('hidden');
+        dripMeta.classList.add('hidden');
+
+        const fills = Math.max(1, Math.round(litresPerWeek / 45));
+        document.getElementById('calcSubtext').innerHTML = `Top up your wicking bed reservoir roughly <strong>${fills} time${fills > 1 ? 's' : ''} per week</strong> via the fill pipe until overflow.`;
+      } else {
+        dripConfig.classList.add('hidden');
+        genericFlow.classList.remove('hidden');
+        dripMeta.classList.add('hidden');
+
+        const flowLph = Math.max(1, parseFloat(document.getElementById('flowRate').value) || 180);
+        const minsPerWeek = (litresPerWeek / flowLph) * 60;
+        const sessions = mmPerWeek >= 35 ? 4 : 3;
+        const minsPerSession = Math.max(2, Math.round(minsPerWeek / sessions));
+        document.getElementById('calcSubtext').innerHTML = `Water for <strong>~${minsPerSession} minutes</strong> per session, <strong>${sessions} times per week</strong> (${Math.round(minsPerWeek)} mins total/week).`;
+
+        if (method === 'micro') {
+          flowLabel.textContent = 'Micro-spray Flow Rate (Litres/hour)';
+          flowHint.textContent = 'Typical small bed setup: 120–240 L/hr';
+        } else {
+          flowLabel.textContent = 'Hose Flow Rate (Litres/hour)';
+          flowHint.textContent = 'A standard garden hose outputs ~600–900 L/hr (10–15 L/min)';
+        }
+      }
+    }
+
+    // Postcode Modal Logic
+    function openPostcodeModal() {
+      document.getElementById('postcodeInput').value = state.postcode;
+      document.getElementById('postcodeError').classList.add('hidden');
+      document.getElementById('postcodeModal').classList.remove('hidden');
+    }
+
+    function closePostcodeModal() {
+      document.getElementById('postcodeModal').classList.add('hidden');
+    }
+
+    function setPostcodePreset(code) {
+      document.getElementById('postcodeInput').value = code;
+      document.getElementById('postcodeError').classList.add('hidden');
+    }
+
+    function savePostcode() {
+      const val = document.getElementById('postcodeInput').value.trim();
+      const err = document.getElementById('postcodeError');
+      if (!/^\d{4}$/.test(val)) {
+        err.textContent = 'Please enter a valid 4-digit Australian postcode (e.g. 4118).';
+        err.classList.remove('hidden');
+        return;
+      }
+      state.postcode = val;
+      localStorage.setItem('sg_postcode', val);
+      closePostcodeModal();
+      renderHeaderCard();
+      renderPlants();
+      renderTasksView();
+    }
+
+    // Initialise on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeaderCard();
+      renderPlants();
+      renderTasksView();
+      updateWaterCalc();
+    });
+  </script>
+</body>
+</html>
